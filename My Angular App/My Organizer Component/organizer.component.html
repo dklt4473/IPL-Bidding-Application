@@ -1,0 +1,55 @@
+<div class="organizer">
+    <h1 class="organizerclass">Organizer Panel</h1>
+    <div class="form-group container1">
+        <h2>Unsold Players</h2>
+        <div class="filter">
+            <h4>Filter by category:</h4>
+            <select #categorySelected (change)="filterPlayerByCategory(categorySelected.value)">
+                <option *ngFor="let categ of categories; index as i" [value]="categories[i]">{{categories[i]}}</option>
+            </select>
+        </div>
+        <div class="player-list" *ngIf="errorMessage">{{displayErrorMessage}}</div>
+            <div *ngIf="!errorMessage">
+
+                <div class="player-list" *ngFor="let player of playersByCategory" >
+                <div class="li">
+                    <li>
+                        {{player.name}} (Age: {{player.age}}) - Category: {{player.category}}
+                    </li>
+                </div>
+                <div>
+                    <select class="drop-down-cat" #selectedTeam>
+                        <option *ngFor="let team of teams;" [value]="team.id">{{team.name}}</option>
+                    </select>
+                    <button (click)="assignPlayerToTeamId(selectedTeam.value, player)">Assign to Team</button>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <div>
+        <h3>Team List</h3>
+        <ol>
+            <li *ngFor="let team of teams" class="team-list">
+                <span style="font-weight: bold; display: flex; justify-content: center; flex-direction: column;">{{team.name}} (Current Budget: {{team.maximumBudget}})</span>
+                <button (click)="getAllPlayersByTeamId(team.id, team.name)">Player List</button>
+            </li>
+        </ol>
+        <div *ngIf="showPlayerButtonClicked">
+            <h3>Team Players</h3>
+            <div *ngIf="playersOfTeamId.length==0">
+                There are no players in the team.
+            </div>
+            
+            <ul>
+                <li class="players-list" *ngFor="let player of playersOfTeamId">
+                    <div>
+                        Player Name: {{player.name}}<br>
+                        Bidding Price: {{player.biddingPrice}}
+                    </div>
+                    <button (click)="releasePlayerById(player.id)">Release Player</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
